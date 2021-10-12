@@ -1,6 +1,7 @@
 # Tervezési fázis
 ## Funkcionális követelmények:
-* Felhasználó a rendszerben található képeket megtekintheti
-* A felhasználó regisztrálhat majd regisztráció után beléphet.
+* A felhasználó a rendszerben található képeket megtekintheti
+* A felhasználó a már feltöltött képekhez képes kommenteket írni.
+* A felhasználó regisztrálhat majd regisztráció után beléphet a felületre.
 * A felhasználó képes új CAFF fájlokat feltölteni, már meglévőket letölteni illetve adatok alapján fájlokat keresni.
-* A rendszer rendelkezik adminisztratív jogkörrel rendelkező felhasználóval aki a rendszer különböző adatait képes változtatni (módosítani, törölni.)
+* A rendszer rendelkezik adminisztratív jogkörrel rendelkező felhasználóval, aki a rendszerszintű információkhoz is képes hozzáférni és módosítani azokat.
