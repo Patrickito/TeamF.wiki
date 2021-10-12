@@ -6,3 +6,4 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 * A felhasználó regisztrálhat majd regisztráció után beléphet a felületre.
 * A felhasználó képes új CAFF fájlokat feltölteni, már meglévőket letölteni illetve adatok alapján fájlokat keresni.
 * A rendszer rendelkezik adminisztratív jogkörrel rendelkező felhasználóval, aki a rendszerszintű információkhoz is képes hozzáférni és módosítani azokat.
+
