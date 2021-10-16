@@ -8,9 +8,8 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 * A felhasználó képes új CAFF fájlokat feltölteni, már meglévőket letölteni illetve adatok alapján fájlokat keresni.
 * A rendszer rendelkezik adminisztratív jogkörrel rendelkező felhasználóval, aki a rendszerszintű információkhoz is képes hozzáférni és módosítani azokat.
 ## Use Case modellek:
-![Alapfelhasználó use case diagramja](https://github.com/Patrickito/TeamF/blob/main/Pictures/BaseUserUseCase.png)
-
-![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/AdminUseCase.png)
+![Alapfelhasználó use case diagramja](https://github.com/Patrickito/TeamF/blob/main/Pictures/BaseUserUseCase.png|width=200)
+![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/AdminUseCase.png|width=200)
 
 ## Thread modelling
 
