@@ -1,9 +1,5 @@
 # Tervezési fázis
 
-## Thread modelling
-
-## Biztonsági követelménylista
-
 ## Funkcionális követelmények
 A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformátumú fájlok (CIFF,CAFF) kezelésére. Az alkalmazás két típusú felhasználóval rendelkezhet, ezek az alap felhasználó illetve az adminisztrációs jogkörrel rendelkezők(továbbiakban admin felhasználó. Előbbiek képesek a már feltöltött fájlokat böngészni, fájlokat letölteni feltölteni, illetve a fájlokhoz különböző hozzászólásokat elhelyezni. Az admin felhasználók képesek az előbbi említett funkciókon kívül más adminisztratív feladatokkal kapcsolatos funkciók használatára, ilyen például fájlok törlése, illetve a felhasználói adatok módosítása és törlése.
 * A felhasználó a rendszerben található képeket megtekintheti
@@ -11,6 +7,10 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 * A felhasználó regisztrálhat majd regisztráció után beléphet a felületre.
 * A felhasználó képes új CAFF fájlokat feltölteni, már meglévőket letölteni illetve adatok alapján fájlokat keresni.
 * A rendszer rendelkezik adminisztratív jogkörrel rendelkező felhasználóval, aki a rendszerszintű információkhoz is képes hozzáférni és módosítani azokat.
+
+## Thread modelling
+
+## Biztonsági követelménylista
 
 ## Architektúra
 
