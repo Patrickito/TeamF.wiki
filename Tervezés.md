@@ -14,7 +14,19 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 
 
 ## Threat assessment
+
+A threat assessment két nagyobb elemből áll össze: assetek azonosítása és assetekre leselkedő veszélyek (threat) azonosítása. Az assetek azonosításához iteratívan kell elemeznünk a rendszer use case-eit, figyelembe véve a biztonsági követelményeket. A veszélyek megállapításához a STRIDE keretrendszer nyújt segítséget.
+
 ### Assetek megállapítása
+
+Fizikai assetek: Maga a hardver, ahol a CAFF fájlokat, valamint a felhasználói adatokat tároljuk. Ezen fut a webszerver is.
+Emberi assetek: felhasználó, admin felhasználó
+Logikai assetek: CAFF fájlok és felhasználói adatok
+
+Az asseteket összefoglaló adatfolyam diagram:
+
+![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/dataflow.png)
+
 ### Támadó modell kidolgozása
 
 ## Biztonsági mechanizmusok
