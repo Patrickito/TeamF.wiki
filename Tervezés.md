@@ -29,6 +29,17 @@ Az asseteket összefoglaló adatfolyam diagram, piros szaggatott vonal jelöli a
 
 ### Támadó modell kidolgozása
 
+Lehetséges támadások:
+> Felhasználó által elvégzet olyan műveletek, amikhez csak az adminnak van jogosultsága:
+* Saját vagy máshoz tartozó CAFF fájlok törlése.
+* Saját vagy máshoz tartozó személyes fájlok módosítása.
+* Belép más felhasználó fiókjába és megtekinti másnak a személyes adatait.
+> Egyéb:
+* Felhasználó megtámadja az adatbázist és/vagy a webszervert, hogy megakadályozza a rendes működését.
+* Felhasználó hozzáférést szerez a rendszerhez és megpróbálja elérhetetlenné tenni mások számára.
+
+
+
 ## Biztonsági mechanizmusok
 
 A szolgáltatásokhoz csak bejelentkezett felhasználók férhetnek hozzá, a bejelentkezés felhasználónév és jelszó megadásával történik. Amennyiben a megadott név és jelszó érvényes, a felhasználó egy JWT tokent kap, amelyből kiolvasható a felhasználó neve és jogköre. A tokennek lejárati ideje van, ezért abban az esetben, ha egy támadó szert tesz egy érvényes tokenre, nem tud korlátlan ideig hozzáférni a rendszerhez a nevében. A felhasználóknak két jogköre van, a normál felhasználó és az adminisztrátor. Egy adminisztrátornak teljes rálátása van a rendszerre, lehetősége van más felhasználók adatait, vagy a tárolt képeket módosítani.
