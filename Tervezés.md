@@ -11,9 +11,11 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 ![Alapfelhasználó use case diagramja](https://github.com/Patrickito/TeamF/blob/main/Pictures/BaseUserUseCase.png)
 ![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/AdminUseCase.png)
 
-## Thread modelling
 
-## Biztonsági követelménylista
+
+## Threat assessment
+# Assetek megállapítása
+# Támadó modell kidolgozása
 
 ## Biztonsági mechanizmusok
 
