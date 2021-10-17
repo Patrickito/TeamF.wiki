@@ -31,12 +31,12 @@ Az asseteket összefoglaló adatfolyam diagram, piros szaggatott vonal jelöli a
 
 Lehetséges támadások:
 1. Felhasználó által elvégzet olyan műveletek, amikhez csak az adminnak van jogosultsága:
-1. * Saját vagy máshoz tartozó CAFF fájlok törlése.
-1. * Saját vagy máshoz tartozó személyes fájlok módosítása.
-1. * Belép más felhasználó fiókjába és megtekinti másnak a személyes adatait.
+* Saját vagy máshoz tartozó CAFF fájlok törlése.
+* Saját vagy máshoz tartozó személyes fájlok módosítása.
+* Belép más felhasználó fiókjába és megtekinti másnak a személyes adatait.
 2. Egyéb:
-1. * Felhasználó megtámadja az adatbázist és/vagy a webszervert, hogy megakadályozza a rendes működését.
-1. * Felhasználó hozzáférést szerez a rendszerhez és megpróbálja elérhetetlenné tenni mások számára.
+* Felhasználó megtámadja az adatbázist és/vagy a webszervert, hogy megakadályozza a rendes működését.
+* Felhasználó hozzáférést szerez a rendszerhez és megpróbálja elérhetetlenné tenni mások számára.
 
 
 
