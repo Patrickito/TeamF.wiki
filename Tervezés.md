@@ -23,7 +23,7 @@ Fizikai assetek: Maga a hardver, ahol a CAFF fájlokat, valamint a felhasználó
 Emberi assetek: felhasználó, admin felhasználó
 Logikai assetek: CAFF fájlok és felhasználói adatok
 
-Az asseteket összefoglaló adatfolyam diagram:
+Az asseteket összefoglaló adatfolyam diagram, piros szaggatott vonal jelöli azokat a határokat, ahol bizalmi kérdések merülnek fel:
 
 ![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/dataflow.png)
 
