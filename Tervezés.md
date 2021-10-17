@@ -14,8 +14,8 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 
 
 ## Threat assessment
-# Assetek megállapítása
-# Támadó modell kidolgozása
+### Assetek megállapítása
+### Támadó modell kidolgozása
 
 ## Biztonsági mechanizmusok
 
