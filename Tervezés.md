@@ -94,4 +94,7 @@ A rendszer kliens-szerver architektúra szerint épül fel. A kliens egy ASP.NET
 A backend szolgáltatásai REST API-n keresztül érhetők el. Annak érdekében, hogy az adatátvitel biztonságosan történjen, a frontend és backend közti kommunikáció HTTPS protokollal történik. A biztonságos kommunikáció miatt, a felhasználókat nem fenyegeti az a veszély, hogy egy man in the middle típusú támadásból kifolyólag bizalmas adatai (pl authorizációs token) illetéktelen személyekhez kerüljenek.
 ![Component Diagram](https://github.com/Patrickito/TeamF/blob/main/Pictures/component_diagram.jpg)
 
-## Viselkedés diagramok
+## A rendszer viselkedése
+
+A viselkedés diagramokat a megfelelő use-case-eknek megfelelően hoztuk létre. UML megjegyzésként vettük fel az auditáláisi követelményként előállt folyamatos naplózást, így olvashatóbbak lettek a diagramok.
+
