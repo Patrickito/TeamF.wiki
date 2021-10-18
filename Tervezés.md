@@ -1,7 +1,7 @@
 # Tervezési fázis
 
 ## Funkcionális követelmények
-A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformátumú fájlok (CIFF,CAFF) kezelésére. Az alkalmazás két típusú felhasználóval rendelkezhet, ezek az alap felhasználó illetve az adminisztrációs jogkörrel rendelkezők(továbbiakban admin felhasználó. Előbbiek képesek a már feltöltött fájlokat böngészni, fájlokat letölteni feltölteni, illetve a fájlokhoz különböző hozzászólásokat elhelyezni. Az admin felhasználók képesek az előbbi említett funkciókon kívül más adminisztratív feladatokkal kapcsolatos funkciók használatára, ilyen például fájlok törlése, illetve a felhasználói adatok módosítása és törlése.
+A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformátumú fájlok (CIFF,CAFF) kezelésére. Az alkalmazás két típusú felhasználóval rendelkezhet, ezek az alap felhasználó illetve az adminisztrációs jogkörrel rendelkezők (továbbiakban admin felhasználó. Előbbiek képesek a már feltöltött fájlokat böngészni, fájlokat letölteni feltölteni, illetve a fájlokhoz különböző hozzászólásokat elhelyezni. Az admin felhasználók képesek az előbbi említett funkciókon kívül más adminisztratív feladatokkal kapcsolatos funkciók használatára, ilyen például fájlok törlése, illetve a felhasználói adatok módosítása és törlése.
 * A felhasználó a rendszerben található képeket megtekintheti
 * A felhasználó a már feltöltött képekhez képes kommenteket írni.
 * A felhasználó regisztrálhat majd regisztráció után beléphet a felületre.
@@ -12,6 +12,45 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 ![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/AdminUseCase.png)
 
 ## Biztonsági követelmények és célok
+
+Ebben a fejezetben a funkcionális követelmények tekintetében felvázoljuk a rendszert és annak környezetét. A weboldalt fogják használni felhasználók, valamint olyan felhasználók akik azonosításon túl még adminisztrátori jogkörrel is rendelkeznek. Mivel a velük történő interakciókat nem tudjuk befolyásolni, kontrollálni, ezért ez biztonsági kérdéseket vet fel. Ezt az ábrán piros szaggatott vonallal jeleztük. 
+
+A rendszer működéséhez szükséges lesz eltárolni a felhasználók adatait (regisztrált felhasználó és admin), valamint a képeket, és a hozzájuk tartozó információkat (például kommenteket, metaadatokat). A felhasználók mivel kommenteket írhatnak egy-egy animációhoz, így szükséges összekötni a kommenteket az felhasználókkal, továbbá a felhasználókat is szükséges összekötni az általuk feltöltött animációkkal, valamint a megvásárolt animációkkal.
+
+Az online áruház - mint szoftver - biztonsági követelményeit hat nagy kategóriába sorolhatjuk: CIA és AAA. AZ egyes kategóriákhoz az alábbi követelményeket határozhatjuk meg.
+
+### Bizalmasság (Confidentiality)
+
+* A regisztrált felhasználó adatait csak saját maguk ismerhetik, valamint az adminok. Az adminoknak szükséges ismerniük az adatokat ahhoz, hogy tudjanak esetlegesen segíteni a különböző (akár vásárlás során) felmerülő problémákban.
+* A felhasználók csak a saját megvásárolt fájljait láthatják, a többi felhasználó vásárolt fájlját nem.
+* Az admin(ok) minden felhasználó minden feltöltött és megvásárolt fájlját láthatják (ideértve más adminokét is)
+* Az admin(ok) a naplófájlokat láthatják
+* A feltöltött CAFF fájlokat csak megvásárlás után érthetik el a felhasználók, addig csak az előnézeti kép látható.
+
+### Integritás (Integrity)
+
+* A felhasználók csak a saját személyes adataikat tudják módosítani.
+* Csak admin törölhet és módosíthat egy feltöltött CAFF fájlt.
+* Csak admin törölhet egy felhasználót (más admint is).
+* Csak az admin módosíthat vagy törölhet már elküldött megjegyzést egy adott CAFF fájlhoz.
+
+### Elérhetőség (Availability)
+
+* A rendszerbe normál üzemben bármikor lehetséges feltölteni és megvárolni CAFF fájlokat.
+
+### Autentikáció (Authentication)
+
+* A rendszerbe minden felhasználó saját maga kell, hogy regisztráljon.
+* Regisztráció nélkül az oldalon semmilyen funkció nem elérhető.
+
+### Autorizáció (Authorization)
+
+* A feltöltött fájlok törlése és módosítása is admin szerepkörhöz kötött.
+* A megírt kommentek törlése vagy módosítása is admin szerepkörhöz kötött.
+
+### Auditálás (Auditing)
+
+* A felhasználóknak (ide értve az amint is) minden tevékenységét naplózni kell.
 
 ## Threat assessment
 
