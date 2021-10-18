@@ -11,7 +11,7 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 ![Alapfelhasználó use case diagramja](https://github.com/Patrickito/TeamF/blob/main/Pictures/BaseUserUseCase.png)
 ![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/AdminUseCase.png)
 
-
+## Biztonsági követelmények és célok
 
 ## Threat assessment
 
@@ -52,3 +52,5 @@ A rendszer kliens-szerver architektúra szerint épül fel. A kliens egy ASP.NET
 
 A backend szolgáltatásai REST API-n keresztül érhetők el. Annak érdekében, hogy az adatátvitel biztonságosan történjen, a frontend és backend közti kommunikáció HTTPS protokollal történik. A biztonságos kommunikáció miatt, a felhasználókat nem fenyegeti az a veszély, hogy egy man in the middle típusú támadásból kifolyólag bizalmas adatai (pl authorizációs token) illetéktelen személyekhez kerüljenek.
 ![Component Diagram](https://github.com/Patrickito/TeamF/blob/main/Pictures/component_diagram.jpg)
+
+## Viselkedés diagramok
