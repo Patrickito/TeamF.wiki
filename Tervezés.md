@@ -57,7 +57,13 @@ Az online áruház - mint szoftver - biztonsági követelményeit hat nagy kateg
 
 ## Threat assessment
 
-A threat assessment két nagyobb elemből áll össze: assetek azonosítása és assetekre leselkedő veszélyek (threat) azonosítása. Az assetek azonosításához iteratívan kell elemeznünk a rendszer use case-eit, figyelembe véve a biztonsági követelményeket. A veszélyek megállapításához a STRIDE keretrendszer nyújt segítséget.
+A threat assessment két nagyobb elemből áll össze: assetek azonosítása és assetekre leselkedő veszélyek (threat) azonosítása. Az assetek azonosításához iteratívan kell elemeznünk a rendszer use case-eit, figyelembe véve a biztonsági követelményeket. A veszélyek megállapításához a STRIDE keretrendszer nyújt segítséget, melynek elemei a következők:
+• Megszemélyesítés (spoofing)
+• Hamisítás (tampering)
+• Tevékenységek letagadása (repudiation)
+• Információ szivárgás (information disclosure)
+• Szolgáltatás-megtagadás (denial of service)
+• Jogosultsági szint emeláse (elevation of privilege)
 
 ### Assetek megállapítása
 
@@ -131,8 +137,8 @@ Ebben a fejezetben a tesztelési terveket fogjuk bemutatni.
 
 ### Funkcionális tesztelés
 
-A projekt C# nyelven lesz megírva, ezért a Microsoft.VisualStudio.TestTools.UnitTesting könyvtárat fogjuk használni a unit tesztek elkészítéséhez. 
+A projekt C# nyelven lesz megírva, ezért a Microsoft.VisualStudio.TestTools.UnitTesting könyvtárat fogjuk használni a unit tesztek elkészítéséhez. Frontendet manuális rendszertesztrel ellenőrizzük. 
 
 ### Biztonsági tesztelés
 
-
+A C++ Parsert fuzzolással (afl) és a valgrind-del tervezzük tesztelni.
