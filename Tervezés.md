@@ -6,7 +6,7 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 * A felhasználó a már feltöltött képekhez képes kommenteket írni.
 * A felhasználó regisztrálhat majd regisztráció után beléphet a felületre.
 * A felhasználó képes új CAFF fájlokat feltölteni, már meglévőket letölteni illetve adatok alapján fájlokat keresni.
-* A rendszer rendelkezik adminisztratív jogkörrel rendelkező felhasználóval, aki a rendszerszintű információkhoz is képes hozzáférni és módosítani azokat.
+* A rendszer rendelkezik adminisztratív jogkörrel rendelkező felhasználóval, aki képes a felhasználói adatok törlésére, illetve CAFF fájlok törlésére is.
 ## Use Case modellek:
 ![Alapfelhasználó use case diagramja](https://github.com/Patrickito/TeamF/blob/main/Pictures/BaseUserUseCase.png)
 ![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/AdminUseCase.png)
