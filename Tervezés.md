@@ -96,5 +96,9 @@ A backend szolgáltatásai REST API-n keresztül érhetők el. Annak érdekében
 
 ## A rendszer viselkedése
 
-A viselkedés diagramokat a megfelelő use-case-eknek megfelelően hoztuk létre. UML megjegyzésként vettük fel az auditáláisi követelményként előállt folyamatos naplózást, így olvashatóbbak lettek a diagramok.
+A viselkedés diagramokat a megfelelő use-case-eknek megfelelően hoztuk létre. Mivel az általunk használt UML szerkesztő nem támogatta a megjegyzések hozzáadását, így ezt itt külön tüntetjük fel. Minden objektumnak a működése során, minden hívás esetén naplózás történik. Továbbá a viselkedés diagramokon nem ábrázoljuk az ábrák érthetősége miatt, hogy a felhasználói adatkezelő minden esetben a felhasználói adatbázissal kommunikál, valamint a CAFF adatkezelő a CAFF adatbázissal.
+
+![CAFF feltöltés felhasználi azonosítás után](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltesnyers.jpg)
+
+
 
