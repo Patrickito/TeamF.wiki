@@ -100,8 +100,11 @@ A viselkedés diagramokat a megfelelő use-case-eknek megfelelően hoztuk létre
 
 A CAFF feltöltés felhasználói azonosítás után című szekvencia diagramon az olvashatóság kedvéért kihagytuk, hogy minden esetben meghívja a felhasználói adatkezelőt a CAFF adatkezelő, hogy azonosítsa a felhasználót, ami után végez csak műveletet. Ezt a CAFF adatkezelő felhasználói hitelesítés diagram ábrázolja
 
+CAFF feltöltés felhasználói azonosítás után:
+
 ![CAFF feltöltés felhasználói azonosítás után](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltesnyers.jpg)
 
+CAFF adatkezelő felhasználói hitelesítés:
 
 ![CAFF adatkezelő felhasználói hitelesítés](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltes_azonositas.jpg)
 
