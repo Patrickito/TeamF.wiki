@@ -58,12 +58,12 @@ Az online áruház - mint szoftver - biztonsági követelményeit hat nagy kateg
 ## Threat assessment
 
 A threat assessment két nagyobb elemből áll össze: assetek azonosítása és assetekre leselkedő veszélyek (threat) azonosítása. Az assetek azonosításához iteratívan kell elemeznünk a rendszer use case-eit, figyelembe véve a biztonsági követelményeket. A veszélyek megállapításához a STRIDE keretrendszer nyújt segítséget, melynek elemei a következők:
-• Megszemélyesítés (spoofing)
-• Hamisítás (tampering)
-• Tevékenységek letagadása (repudiation)
-• Információ szivárgás (information disclosure)
-• Szolgáltatás-megtagadás (denial of service)
-• Jogosultsági szint emeláse (elevation of privilege)
+* Megszemélyesítés (spoofing)
+* Hamisítás (tampering)
+* Tevékenységek letagadása (repudiation)
+* Információ szivárgás (information disclosure)
+* Szolgáltatás-megtagadás (denial of service)
+* Jogosultsági szint emeláse (elevation of privilege)
 
 ### Assetek megállapítása
 
