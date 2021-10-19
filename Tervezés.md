@@ -11,6 +11,7 @@ A feladat egy webalkalmazás elkészítése, amely képes speciális fájlformá
 ![Alapfelhasználó use case diagramja](https://github.com/Patrickito/TeamF/blob/main/Pictures/BaseUserUseCase.png)
 ![Adminisztrátor use case diagrammja](https://github.com/Patrickito/TeamF/blob/main/Pictures/AdminUseCase.png)
 
+Felhasználó adminisztráció magában foglalja a felhasználói adatok törlését és módosítását.
 ## Biztonsági követelmények és célok
 
 Ebben a fejezetben a funkcionális követelmények tekintetében felvázoljuk a rendszert és annak környezetét. A weboldalt fogják használni felhasználók, valamint olyan felhasználók akik azonosításon túl még adminisztrátori jogkörrel is rendelkeznek. Mivel a velük történő interakciókat nem tudjuk befolyásolni, kontrollálni, ezért ez biztonsági kérdéseket vet fel. Ezt az ábrán piros szaggatott vonallal jeleztük. 
