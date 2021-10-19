@@ -110,10 +110,12 @@ CAFF adatkezelő felhasználói hitelesítés:
 
 CAFF törlés:
 
-![CAFF adatkezelő felhasználói hitelesítés](https://github.com/Patrickito/TeamF/blob/main/Pictures/torles.jpg)
+![CAFF torles](https://github.com/Patrickito/TeamF/blob/main/Pictures/torles.jpg)
 
 CAFF módosítás:
 
-![CAFF adatkezelő felhasználói hitelesítés](https://github.com/Patrickito/TeamF/blob/main/Pictures/modositas.jpg)
+![CAFF módosítás](https://github.com/Patrickito/TeamF/blob/main/Pictures/modositas.jpg)
 
+Felhasználó belépés:
 
+![belépés](https://github.com/Patrickito/TeamF/blob/main/Pictures/belepes.jpg)
