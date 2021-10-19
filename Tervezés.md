@@ -63,7 +63,7 @@ A threat assessment két nagyobb elemből áll össze: assetek azonosítása és
 * Tevékenységek letagadása (repudiation)
 * Információ szivárgás (information disclosure)
 * Szolgáltatás-megtagadás (denial of service)
-* Jogosultsági szint emeláse (elevation of privilege)
+* Jogosultsági szint emelése (elevation of privilege)
 
 ### Assetek megállapítása
 
