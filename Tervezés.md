@@ -98,7 +98,12 @@ A backend szolgáltatásai REST API-n keresztül érhetők el. Annak érdekében
 
 A viselkedés diagramokat a megfelelő use-case-eknek megfelelően hoztuk létre. Mivel az általunk használt UML szerkesztő nem támogatta a megjegyzések hozzáadását, így ezt itt külön tüntetjük fel. Minden objektumnak a működése során, minden hívás esetén naplózás történik. Továbbá a viselkedés diagramokon nem ábrázoljuk az ábrák érthetősége miatt, hogy a felhasználói adatkezelő minden esetben a felhasználói adatbázissal kommunikál, valamint a CAFF adatkezelő a CAFF adatbázissal.
 
-![CAFF feltöltés felhasználi azonosítás után](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltesnyers.jpg)
+A CAFF feltöltés felhasználói azonosítás után című szekvencia diagramon az olvashatóság kedvéért kihagytuk, hogy minden esetben meghívja a felhasználói adatkezelőt a CAFF adatkezelő, hogy azonosítsa a felhasználót, ami után végez csak műveletet. Ezt a CAFF adatkezelő felhasználói hitelesítés diagram ábrázolja
+
+![CAFF feltöltés felhasználói azonosítás után](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltesnyers.jpg)
+
+
+![CAFF adatkezelő felhasználói hitelesítés](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltes_azonositas.jpg)
 
 
 
