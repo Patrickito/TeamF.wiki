@@ -124,7 +124,7 @@ Felhasználó belépés:
 
 További szekvencia diagramokat nem készítettünk, azok mindegyike a fentiek mintájára elkészíthető. Komment törlése hasonlóan működik, mint a CAFF kép törlése, csak más függvénynevek történnek meghívásra. Komment írásásához, valamint a képek nézegetésére mielőtt az aktor megkapja az adatot az adatkezelő ellenőrzi, hogy be van jelentkezve a felhasználó.
 
-##Tesztelési tervek
+## Tesztelési tervek
 
 Ebben a fejezetben a tesztelési terveket fogjuk bemutatni.
 
