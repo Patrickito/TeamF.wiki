@@ -102,7 +102,7 @@ A CAFF feltöltés felhasználói azonosítás után című szekvencia diagramon
 
 CAFF feltöltés felhasználói azonosítás után:
 
-![CAFF feltöltés felhasználói azonosítás után](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltesnyers.jpg)
+![CAFF feltöltés felhasználói azonosítás után](https://github.com/Patrickito/TeamF/blob/main/Pictures/feltoltesnyers2.jpg)
 
 CAFF adatkezelő felhasználói hitelesítés:
 
