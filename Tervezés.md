@@ -103,6 +103,26 @@ A rendszer kliens-szerver architektúra szerint épül fel. A kliens egy ASP.NET
 A backend szolgáltatásai REST API-n keresztül érhetők el. Annak érdekében, hogy az adatátvitel biztonságosan történjen, a frontend és backend közti kommunikáció HTTPS protokollal történik. A biztonságos kommunikáció miatt, a felhasználókat nem fenyegeti az a veszély, hogy egy man in the middle típusú támadásból kifolyólag bizalmas adatai (pl authorizációs token) illetéktelen személyekhez kerüljenek.
 ![Component Diagram](https://github.com/Patrickito/TeamF/blob/main/Pictures/component_diagram.jpg)
 
+### Az interface leírása:
+* Felhasználói fiók létrehozása: Felhasználói fiók létrehozása, amelyekkel a felhasználók beléphetnek.
+* Felhasználói fiók törlése: Egy felhasználói fiók törlése minden adatával együtt. A felhasználó által feltöltött CAFF fájlok megmaradnak a rendszerben.
+* Bejelentkezés: A felhasználó név és jelszó megadása után a rendszer ellenőrzi azok helyességét és bejelentkezteti a felhasználót/admin-t sikeresség esetén.
+* Kijelentkezés: A felhasználók kilépetetése a rendszerből.
+* Felhasználói adat módosítása: Az adminisztrátor ezen az interfészen képes megváltoztatni a felhasználókhoz tartozó adatokat.
+* Felhasználói adat lekérdezése: A felhasználók adatait lekérdezheti ezen az interfészen keresztül az adminisztrátorok.
+* CAFF fájlok feltöltése: A felhasználó vagy az adminisztrátor CAFF fájlokat töltenek fel, ami során a Parser ellenőrzi a feltöltendő fájlt.
+* CAFF fájlok törlése: Az adminisztrátor törli a rendszerből az adott CAFF fájlt.
+* CAFF fájlok letöltése: A felhasználó letölti a kívánt CAFF fájlt, ami során a Parser validálja a letöltendő fájlt.
+* CAFF fájlok böngészése: A felhasználók ezen az interfészen képesek az elérhető CAFF fájlok előnézeti képét megtekinteni, valamint keresni azok között.
+* Megjegyzés írása a CAFF fájlokhoz: Egy CAFF fájlhoz egy felhasználó vagy egy adminisztrátor megjegyzést ír
+* Adminisztrátor felvétele: Egy adminisztrátor regisztrál egy új adminisztrátori fiókot.
+### A komponensek leírása:
+* Felhasználói adatkezelő: Az összes, felhasználókkal kapcsolatos művelet elvégzéséért felelős. Kezeli a felhasználói adatbázist.
+* Felhasználói adatbázis: A felhasználók adatait tárolja.
+* CAFF adatkezelő: Az összes, CAFF fájllal kapcsolatos művelet elvégzéséért felelős, a CAFF parser-t használja a fájlok feldolgozására, a felhasználó kezelőt a szerepkörök lekérésére (felhasználó nem törölhet).
+* Parser: A CAFF fájlokat dolgozza fel: előállítja az előnézeti képet, kiszedi a metaadatokat, validálja a fájlt.
+* CAFF adatbázis: A CAFF fájlokat tárolja.
+
 ## A rendszer viselkedése
 
 A viselkedés diagramokat a megfelelő use-case-eknek megfelelően hoztuk létre. Minden objektumnak a működése során, minden hívás esetén naplózás történik. Ezt megjegyzésként terveztük hozzáadni a diagramokhoz, azonban ezt nem támogatta az általunk használt szerkesztő. Továbbá a viselkedés diagramokon nem minden esetben ábrázoljuk az ábrák érthetősége miatt, hogy a felhasználói adatkezelő minden esetben a felhasználói adatbázissal kommunikál, valamint a CAFF adatkezelő a CAFF adatbázissal.
