@@ -159,4 +159,4 @@ A projekt C# nyelven lesz megírva, ezért a Microsoft.VisualStudio.TestTools.Un
 
 ### Biztonsági tesztelés
 
-A C++ Parsert fuzzolással (afl) és a valgrind-del tervezzük tesztelni.
+A C++ Parsert fuzzolással (afl) és a valgrind-del tervezzük tesztelni. A backend-et Postmannal fogjuk ellenőrizni.
