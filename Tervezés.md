@@ -155,7 +155,7 @@ További szekvencia diagramokat nem készítettünk, azok mindegyike a fentiek m
 
 ### Funkcionális tesztelés
 
-A projekt C# nyelven lesz megírva, ezért a Microsoft.VisualStudio.TestTools.UnitTesting könyvtárat fogjuk használni a unit tesztek elkészítéséhez. Frontendet manuális rendszertesztrel ellenőrizzük. A Parser funkcionális tesztelése a bemenetek és a kimenetek összehasonlításán fog történni.
+A projekt C# nyelven lesz megírva, ezért a Microsoft.VisualStudio.TestTools.UnitTesting könyvtárat fogjuk használni a unit tesztek elkészítéséhez. Frontendet manuális rendszertesztrel ellenőrizzük. A Parser funkcionális tesztelése a bemenetek és a kimenetek összehasonlításán fog történni. Annak érdekében, hogy a fejlesztés során folyamatosan ellenőrizni lehessen a helyes működést, az elkészített alkalmazások CI alapú tesztelésnek lesznek alávetve Github Action-ök formájában.
 
 ### Biztonsági tesztelés
 
