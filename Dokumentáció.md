@@ -56,3 +56,12 @@ Egy CAFF fájl feltöltésénél figyelni kell arra, hogy a támadó átírhatja
 ## Működés
 
 A parser parseCaff metódusa a fájlt egy steramként olvassa be. Mindig csak annyit olvas be, ami éppen az aktuális adatszegmenhez szükség van. Ha bármi hibát észlel az előző szekcióban leírt hibákkal excepotiont dob. Elöször beolvassa az első blopkk header-jét, így megtudja az egész blokk ID-ját és méretét. Az ID alapján folytatódik a beolvasás. Lehet CAFF_HEADER, CAFF_CREDITS vagy CAFF_ANIMATION. Mind a háromnak megvan a saját feldolgozója. Ha mindent betudott szépen olvasni - vagyis nem talált hibát - akkor ellenőrzi még, hogy maradt-e a fájlban adat vagy sem. Ha nem, akkor visszatérési értéke egy kész Caff objektum lesz.
+
+## Tesztek
+
+A natív parser teszetlését a .dll-en keresztül történt C# nyelven.
+
+Tesztek:
+
+* Függvények Unit tesztjei:
+** asd
