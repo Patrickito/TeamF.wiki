@@ -64,4 +64,4 @@ A natív parser teszetlését a .dll-en keresztül történt C# nyelven.
 Tesztek:
 
 * Függvények Unit tesztjei:
-** asd
+ * asd
