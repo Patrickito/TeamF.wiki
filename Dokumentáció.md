@@ -59,9 +59,66 @@ A parser parseCaff metódusa a fájlt egy steramként olvassa be. Mindig csak an
 
 ## Tesztek
 
-A natív parser teszetlését a .dll-en keresztül történt C# nyelven.
+A natív parser teszetlését a .dll-en keresztül történt C# nyelven. A függvények Unit teszteit a "1.caff" fájllal vizsgáltuk meg. Tudjuk a várható eredményt és megvizsgáljuk egyezik-e. Az Exceptionök Unit tesztjeihez külön .Caff fájlokat írtunk mindhez. Így megvizsgálunk minden - általunk fellelhető - hibát.
 
 Tesztek:
 
 * Függvények Unit tesztjei:
-    * asd
+
+    * animációk száma
+    * létrehozás éve
+    * létrehozás hónapja
+    * létrehozás napja
+    * létrehozás órája
+    * létrehozás perce
+    * létrehozó neve
+    * képszélesség
+    * képmagasság
+    * kép felirat
+    * kép tagek
+    * kép mutatási ideje
+    * kép pixele
+
+* Exceptionök Unit tesztjei:
+
+    * érvénytelen kiterjesztés
+    * nem lehet megnyitni a fájlt
+    * több mint egy CAFF header blokk
+    * több mint egy CAFF credit blokk
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_HEADER blokk  ID adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_HEADER blokk  lenght adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_HEADER blokk után lévő adatot a lenght alapján
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS Headerjének a magic adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS Headerjének a header_size adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS blokk year adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS blokk month adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS blokk day adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS blokk hour adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS blokk minute adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_CREDITS blokk creator_len adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_ANIMATION blokk duration adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_ANIMATION blokk magic adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_ANIMATION blokk header_size adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_ANIMATION blokk content_size adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_ANIMATION blokk width adattagját
+    * érvénytelen fájlméret - kis fájlméret miatt nem tudja beolvasni a CAFF_ANIMATION blokk height adattagját
+    * érvénytelen adat méret - maradt feldolgozatlan adat a fájlban
+    * érvénytelen CAFF magic
+    * érvénytelen CIFF magic
+    * érvénytelen blokk ID
+    * érvénytelen blokk sorrend
+    * érvénytelen header méret - nem egyezik a CAFF_HEADER blokkméret a header_size adattaggal
+    * érvénytelen header méret - nem egyezik a CAFF_HEADER blokkméret az alapértelmezett mérettel
+    * érvénytelen header méret - nem egyezik a CAFF_CREDITS blokkméret a struktúra méretével
+    * érvénytelen header méret - nem egyezik a CAFF_ANIMATION blokkméret a struktúra méretével
+    * érvénytelen felirat, nincs vége karakter
+    * érvénytelen tags, érvénytelen vége karakter
+    * érvénytelen év - kevesebb, mint 1970
+    * érvénytelen év - több, mint 9999
+    * érvénytelen hónap - kevesebb, mint 1
+    * érvénytelen hónap - több, mint 12
+    * érvénytelen nap - kevesebb, mint 1
+    * érvénytelen nap - több, mint 31
+    * érvénytelen óra
+    * érvénytelen perc
+    * érvénytelen dátum
