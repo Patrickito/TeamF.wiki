@@ -122,3 +122,15 @@ Tesztek:
     * érvénytelen óra
     * érvénytelen perc
     * érvénytelen dátum
+
+# Frontend
+## Általános:
+A frontend az Angular webes keretrendszerrel és a bootstrap stílus könyvtárral került megvalósításra. Ez a kódbázis biztosítja a felhasználók hozzáférését a backend által nyújtott szolgáltatásokhoz.
+A jogosultság kezelések kliens oldalon is megtörténnek, például nem navigálhatunk olyan helyekre amikhez a bejelentkezésnél kapott tokenünk alapján nincs jogunk, azonban nem ez az egyedüli védekezésünk a támadásokkal szemben.
+## Használat:
+Amint kihostoljuk a szervert az "ng serve" utasításával onnantól kezdve a program tetszőleges böngészőből elérhetővé válik a megfelelű elérési út megadásával. (Development enviroment esetén ez a localhost:4200, production esetén a megvásárolt url-ünk lesz a célpont)
+##Backend és a frontend kapcsolata:
+A backend az csak HTTP hívások könyvtára, vagyis tényleges webes oldalinformációkat (pl html vagy javascript fájlokat) nem tartalmaz. A megszokott webes kinézetért a frontend felelős, és a tényleges adatokat a backendtől kapjuk lekérdezés segítségével.
+Mivel a backend és a frontend nem ugyanazon a porton található, így a frontend által intézett kéréseket egy proxyn futtatjuk keresztül és ezen a proxyn keresztül kapjuk meg az információkat.
+Ahogy azt korábban a CAFF parsernél bőven részleteztük, különböző hibákat tudunk detektálni a caff fájlok parseolása során. Azonban mi a user felé csak azt az információt közöljük, hogy a caff fájlja hibás volt, azt nem közöljük milyen hiba történt. Ezzel az esetleges támadó nem jut extra információhoz, hogy melyik része volt a fájlnak. Azonban kizárást nem alkalmazunk, ha valaki túl sokszor próbálna ilyen fájlokat feltölteni.
+Az adminisztrációs joggal rendelkező felhasználók, képesek a felhasználók caff fájljait tulajdonosi jogtól függetlenül törölni, illetve képesek a felhasználók jogköreit módosítani. Egy felhasználó adminisztrátori és alap jogokkal rendelkezhet.
