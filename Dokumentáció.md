@@ -133,11 +133,29 @@ A projektet amikor elkezdtük, akkor a .NET 5 volt elérhető, azonban az nem LT
 
 A Backend feladata, hogy egy WebAPI interfészt nyújtson a Frontendnek. Ennek megfelelően szükséges különböző endpointokat létrehozni, aminek a meghívásával lehetséges elvégezni adatmanipulációkat, adatokat létrehozni, lementeni. Ennek a rétegnek a feladatai között szerepel a felhasználókezelés, a különböző funkciók megfelelően történő levédése.
 
+A Backend egy további fontos feladata, hogy logolja a különböző eseményeket, amik valamilyen szinten fontosak az működésben. Ezt a beépített logoló rendszerrel végeztük el.
+
+## Architektúra
+
+A WebAPI elkészítése során klasszikus háromrétegű architektúrát használtunk. Ennek megfelelően található egy adatelérésri réteg (DAL), egy üzleti logikát tartalmazó réteg (services). A különböző kommunikáció miatt szükség volt különböző DTO-k létrehozására, ezek a DTO mappában található. Az adatbáziskapcsolatot EntityFramework Core segítségével valósítottuk meg. Emiatt könnyedén cserélhető az adatbázis a rendszer alatt.
+
+## Felhasználókezelés
+
+Felhasználókat az ASP.NET Core beépített rendszerével, az ASP.NET Core Identityvel kezelünk. A Identitynek definiáljuk, hogy a jelszónak kötelező legalább 8 hosszúnak lennie, illetve számot, kis- és nagybetűt, valamint nem alfanumerikus karaktert is tartalmaznia kell. Ezzel a felhasználókat védjük, rájuk kényszerítve a kellően biztonságos jelszavak használatát, így bármilyen biztonsági hiba kihasználása után nagyobb biztonságban marad a felhasználói fiókjuk.
+
+### Regisztráció
+
+A regisztrációhoz egy DTO került létrehozásra, amelyben szerepel a a felhasználónév és a jelszó. Ezt megkapva a /Authentication/register végpont létrehoz egy debug szintű logot, hogy érkezett egy kérés. Amennyiben már létezik ilyen felhasználónevű felhasználó, akkor egy Error szintű logot tesz a logok közé a logoló alrendszer.
+
+A WebAPI a kéréshez tartozó felhasználó azonosításához JSON Web Tokent használ
+
 ## CAFF feltöltés
 
 A Backend nyújt egy endpointot CAFF fájlok feltöltésére. Ez az endpoint egy kitüntetett pontja az alkalmazásnak, hiszen itt lehetséges egy felhasználó által adott fájl bejuttatása a szerverre, ami biztonságkritikus folyamat, ennek megfelelően különös figyelmet igényel. Továbbá fokozza a biztonsági kockázatot az, hogy egy natív nyelven megírt programot használ az alkalmazás, a feltött fájlon végez műveleteket.
 
-Ennek megfelelően az alkalmazásban mind az endpoint levédése, mint a natív alkalmazás futtatására figyelni kell. 
+Ennek megfelelően az alkalmazásban mind az endpoint levédése, mint a natív alkalmazás futtatására figyelni kell. A natív alkalmazásról a korábbi fejezetben volt szó, így itt csak az endpointról lesz szó.
+
+A végpontot Authorize attribútummal láttuk el, aminek a feladata, hogy csak beléptetett felhasználó férhessen hozzá a funkcióhoz. Ezenkívül amennyiben a natív alkalmazás valamilyen hibát talál a fájlban, **exceptiont dob, azt semmiképp sem engedjük ki válaszként**, mert akkor a támadó információt tudna kinyerni az adott kivételből. Amennyiben sikeres a feltöltés akkor az adatbázisban egy entitás formájában el lesz tárolva a CAFF fájl, amely megmutatja az adott fájl elérést. Továbbá eltárolásra kerül néhány preview, itt egy-egy entitás szintén a képek elérését mutatja meg.
 
 # Frontend
 ## Általános:
