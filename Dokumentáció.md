@@ -147,15 +147,33 @@ Felhasználókat az ASP.NET Core beépített rendszerével, az ASP.NET Core Iden
 
 A regisztrációhoz egy DTO került létrehozásra, amelyben szerepel a a felhasználónév és a jelszó. Ezt megkapva a /Authentication/register végpont létrehoz egy debug szintű logot, hogy érkezett egy kérés. Amennyiben már létezik ilyen felhasználónevű felhasználó, akkor egy Error szintű logot tesz a logok közé a logoló alrendszer.
 
-A WebAPI a kéréshez tartozó felhasználó azonosításához JSON Web Tokent használ
+### Belépés
 
-## CAFF feltöltés
+A belépéshez felhasználónév-jelszó párosra van szükség, amit ellenőriz a rendszer. Ha nem sikerül a bejelentkezés, akkor Error szintű log keletkezik. Ezzel a loggal lehet detektálni, ha túl nagy mértékben terhelik nem megfelelő bejelentkezéssel a rendszert, illetve ha valamilyen hiba miatt nem lesznek sikeresek a belépések.
+
+Ahhoz, hogy a rendszer később is tudja, hogy a melyik felhasználóról van szó, egy úgynevezett JWT (Json Web Token) tokent küldünk sikeres authentikáció esetén válaszként a felhasználóhoz. Ezt a tokent a kérésekhez csatolva az ASP.NET Core Identity képes azonosítani a felhasználót és ellenőrzi, hogy van e jogosultsága az adott funkció használatához.
+
+### Egyéb
+
+A felhasználókezelő endpoint rendelkezik még egy jelszóváltoztató, felhasználók listáját lekérő illetve egy jogosultsági szint megváltoztató funkcióval. A jelszó modosításon kívül csak admin jogkörrel érhetőek el a funkciók, amit a Authorize(Policy = SecurityConstants.AdminPolicy) attribútum biztosít a controlleren belül. Jelszóváltoztatás esetén is csak a saját jelszó változtatható meg, ezzel ügyelve arra, hogy egyik felhasználó ne férjen hozzá másik felhasználó adataihoz.
+
+## CAFF kezelés
+
+### CAFF feltöltés
 
 A Backend nyújt egy endpointot CAFF fájlok feltöltésére. Ez az endpoint egy kitüntetett pontja az alkalmazásnak, hiszen itt lehetséges egy felhasználó által adott fájl bejuttatása a szerverre, ami biztonságkritikus folyamat, ennek megfelelően különös figyelmet igényel. Továbbá fokozza a biztonsági kockázatot az, hogy egy natív nyelven megírt programot használ az alkalmazás, a feltött fájlon végez műveleteket.
 
 Ennek megfelelően az alkalmazásban mind az endpoint levédése, mint a natív alkalmazás futtatására figyelni kell. A natív alkalmazásról a korábbi fejezetben volt szó, így itt csak az endpointról lesz szó.
 
 A végpontot Authorize attribútummal láttuk el, aminek a feladata, hogy csak beléptetett felhasználó férhessen hozzá a funkcióhoz. Ezenkívül amennyiben a natív alkalmazás valamilyen hibát talál a fájlban, **exceptiont dob, azt semmiképp sem engedjük ki válaszként**, mert akkor a támadó információt tudna kinyerni az adott kivételből. Amennyiben sikeres a feltöltés akkor az adatbázisban egy entitás formájában el lesz tárolva a CAFF fájl, amely megmutatja az adott fájl elérést. Továbbá eltárolásra kerül néhány preview, itt egy-egy entitás szintén a képek elérését mutatja meg.
+
+## Loglás
+
+A logolásról néhány információ, ami meghatározza általános, melyik szintű logba mikor kerül írás. Amennyiben valamilyen rendellenes esemény (például kivétel dobása) történik az alkalmazásban azt a logoló rendszer Error szintű logként menti ki. Ebben az esetben semmilyen új információhoz nem juttatjuk az esetleges támadót, kifelé semmilyen esetben sem juttatunk ki információt.
+
+Amennyiben valamilyen törlés történik az alkalmazásban, az Information szintű logba kerül. ez a későbbiekben, az esetleges hibák kiszűrése esetén tud segíteni, továbbá láthatóak lesznek az adatbázisban történő törlő műveletek.
+
+Debug szintű logba írás akkor történik, ha valamilyen kritikus funkció hívása megörténik, ezzel szintén javítva a hibák kereshetőségét, illetve éles működés esetén a támadások kiinduló pontját könnyebb ezáltal megtalálni.
 
 # Frontend
 ## Általános:
