@@ -129,6 +129,8 @@ Az alkalmazásunk mindenféle adatmanipulációs, adattároló műveletét a bac
 
 A projektet amikor elkezdtük, akkor a .NET 5 volt elérhető, azonban az nem LTS verzió, így nem kívántuk használni, hiszen a támogatottsága hamarabb meg fog szűnni, mint a korábbi, .NET Core 3.1-nek. 
 
+Mivel semmilyen korábbi adatbázissal nem rendelkeztünk, ezért a gyors fejlesztés miatt Az EntityFramework Core-t (EFCore) használtuk, Code First adatbázis séma gyártással. Ez azt jelenti, hogy az létrehoztuk C# kódban az adott entitások osztályát, majd az EFCore segítségével ezeket az osztályokat adatbázis sémává alakítottuk. Az EFCore miatt könnyedén lehetséges adatbázis szervert váltani. 
+
 ## Feladatok
 
 A Backend feladata, hogy egy WebAPI interfészt nyújtson a Frontendnek. Ennek megfelelően szükséges különböző endpointokat létrehozni, aminek a meghívásával lehetséges elvégezni adatmanipulációkat, adatokat létrehozni, lementeni. Ennek a rétegnek a feladatai között szerepel a felhasználókezelés, a különböző funkciók megfelelően történő levédése.
