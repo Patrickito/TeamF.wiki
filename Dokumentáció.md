@@ -167,6 +167,18 @@ Ennek megfelelően az alkalmazásban mind az endpoint levédése, mint a natív 
 
 A végpontot Authorize attribútummal láttuk el, aminek a feladata, hogy csak beléptetett felhasználó férhessen hozzá a funkcióhoz. Ezenkívül amennyiben a natív alkalmazás valamilyen hibát talál a fájlban, **exceptiont dob, azt semmiképp sem engedjük ki válaszként**, mert akkor a támadó információt tudna kinyerni az adott kivételből. Amennyiben sikeres a feltöltés akkor az adatbázisban egy entitás formájában el lesz tárolva a CAFF fájl, amely megmutatja az adott fájl elérést. Továbbá eltárolásra kerül néhány preview, itt egy-egy entitás szintén a képek elérését mutatja meg.
 
+Amint látható így letárolása kerül a felhasználó által feltöltött fájl. Ahhoz hogy ne legyen fájlnév ütközés, a rendszer biztosít egy egyedi azonosítót, ami alapján a fájl megtalálható. Az eltárolás helye egy sima mappa, amit a webszerver nem szabad hogy statikusan kiszolgáljon. Ezt a Kestrel jelenleg biztosítja, semmilyen statikus fájlt nem szolgál ki.
+
+### Egyéb CAFF műveletek
+
+Lehetséges különböző preview képek lekérése egy-egy CAFF fájlhoz, CAFF fájl törlése ezen az endpointon. A megfelelő jogosultságokat elvárjuk itt is, mint korábban a felhasználókezelésnél, például admin jogkör nélkül nem lehetséges CAFF törlés. Amint látható, az adatbázisban az entitásokban csak egy elérési utat tárolunk, aminek következtében fontos, hogy együtt kezeljük a fájlokat az adott entitással. Ilyen eset, amikor törlés történik, akkor, hogy sem a CAFF, sem a preview képek ne foglalják a helyet, azok is törlésre kerülnek.
+
+A feladatkiírásban a feladat neve CaffShop. Azonban úgy szerepel benne, hogy mindenki csak a saját CAFF fájlját láthatja, tehát mint bolt nem működőképes a rendszer. Ezért mi úgy döntöttünk, hogy egy feltöltött fájlt minden belépett felhasználó láthasson, és le is tölthessen, kvázi egy fizetéses rész kihagyásával ténylegesen egy online boltot valósítottunk meg.
+
+## Kommentek
+
+A korábbiak szerint egy-egy fájlhoz lehetséges kommentet fűzni. Egy írása, törlése és egy adott caff-hoz tartozó kommentek lekérése lehetséges. Természetesen komment törléséhez admin jogkörrel kell rendelkezni.
+
 ## Loglás
 
 A logolásról néhány információ, ami meghatározza általános, melyik szintű logba mikor kerül írás. Amennyiben valamilyen rendellenes esemény (például kivétel dobása) történik az alkalmazásban azt a logoló rendszer Error szintű logként menti ki. Ebben az esetben semmilyen új információhoz nem juttatjuk az esetleges támadót, kifelé semmilyen esetben sem juttatunk ki információt.
