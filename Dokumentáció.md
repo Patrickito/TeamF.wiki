@@ -123,6 +123,22 @@ Tesztek:
     * érvénytelen perc
     * érvénytelen dátum
 
+# Backend
+
+Az alkalmazásunk mindenféle adatmanipulációs, adattároló műveletét a backend fogja elvégezni. Ez egy ASP.NET Core 3.1-ben fejlesztett alkalmazás. Biztonsági és tartóssági megfontolások miatt döntöttünk ezen keretrendszer mellett. Backendnek mindenképpen menedzselt nyelvet kívántunk választani, hiszen így kevesebb támadási pontot adunk a támadó számára.
+
+A projektet amikor elkezdtük, akkor a .NET 5 volt elérhető, azonban az nem LTS verzió, így nem kívántuk használni, hiszen a támogatottsága hamarabb meg fog szűnni, mint a korábbi, .NET Core 3.1-nek. 
+
+## Feladatok
+
+A Backend feladata, hogy egy WebAPI interfészt nyújtson a Frontendnek. Ennek megfelelően szükséges különböző endpointokat létrehozni, aminek a meghívásával lehetséges elvégezni adatmanipulációkat, adatokat létrehozni, lementeni. Ennek a rétegnek a feladatai között szerepel a felhasználókezelés, a különböző funkciók megfelelően történő levédése.
+
+## CAFF feltöltés
+
+A Backend nyújt egy endpointot CAFF fájlok feltöltésére. Ez az endpoint egy kitüntetett pontja az alkalmazásnak, hiszen itt lehetséges egy felhasználó által adott fájl bejuttatása a szerverre, ami biztonságkritikus folyamat, ennek megfelelően különös figyelmet igényel. Továbbá fokozza a biztonsági kockázatot az, hogy egy natív nyelven megírt programot használ az alkalmazás, a feltött fájlon végez műveleteket.
+
+Ennek megfelelően az alkalmazásban mind az endpoint levédése, mint a natív alkalmazás futtatására figyelni kell. 
+
 # Frontend
 ## Általános:
 A frontend az Angular webes keretrendszerrel és a bootstrap stílus könyvtárral került megvalósításra. Ez a kódbázis biztosítja a felhasználók hozzáférését a backend által nyújtott szolgáltatásokhoz.
