@@ -61,6 +61,8 @@ A parser parseCaff metódusa a fájlt egy steramként olvassa be. Mindig csak an
 
 A natív parser teszetlését a .dll-en keresztül történt C# nyelven. A függvények Unit teszteit a "1.caff" fájllal vizsgáltuk meg. Tudjuk a várható eredményt és megvizsgáljuk egyezik-e. Az Exceptionök Unit tesztjeihez külön .Caff fájlokat írtunk mindhez. Így megvizsgálunk minden - általunk fellelhető - hibát.
 
+A fuzzingoláshoz a WinAfl programot használtuk, és sikeresen átment a teszteken.
+
 Tesztek:
 
 * Függvények Unit tesztjei:
