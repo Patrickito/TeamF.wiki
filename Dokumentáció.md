@@ -200,6 +200,6 @@ A backend az csak HTTP hívások könyvtára, vagyis tényleges webes oldalinfor
 Mivel a backend és a frontend nem ugyanazon a porton található, így a frontend által intézett kéréseket egy proxyn futtatjuk keresztül és ezen a proxyn keresztül kapjuk meg az információkat.
 Ahogy azt korábban a CAFF parsernél bőven részleteztük, különböző hibákat tudunk detektálni a caff fájlok parseolása során. Azonban mi a user felé csak azt az információt közöljük, hogy a caff fájlja hibás volt, azt nem közöljük milyen hiba történt. Ezzel az esetleges támadó nem jut extra információhoz, hogy melyik része volt a fájlnak. Azonban kizárást nem alkalmazunk, ha valaki túl sokszor próbálna ilyen fájlokat feltölteni.
 Az adminisztrációs joggal rendelkező felhasználók, képesek a felhasználók caff fájljait tulajdonosi jogtól függetlenül törölni, illetve képesek a felhasználók jogköreit módosítani. Egy felhasználó adminisztrátori és alap jogokkal rendelkezhet.
-##Tesztelés:
+## Tesztelés:
 Mivel a frontend nem tartalmaz üzleti logikát, csak a backend által biztosított API hívások eredményeit jeleníti meg illetve a felhasználó adatait ezeken a hívásokon keresztül átadja a backendnek. Így a tesztelés az megegyezik a backend API hívások tesztelésével amit pedig már tárgyaltunk egy korábbi fejezetben.
 
