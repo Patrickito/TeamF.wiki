@@ -194,7 +194,7 @@ Debug szintű logba írás akkor történik, ha valamilyen kritikus funkció hí
 # Frontend
 ## Általános:
 A frontend az Angular webes keretrendszerrel és a bootstrap stílus könyvtárral került megvalósításra. Ez a kódbázis biztosítja a felhasználók hozzáférését a backend által nyújtott szolgáltatásokhoz.
-A jogosultság kezelések kliens oldalon is megtörténnek, például nem navigálhatunk olyan helyekre amikhez a bejelentkezésnél kapott tokenünk alapján nincs jogunk, azonban nem ez az egyedüli védekezésünk a támadásokkal szemben.
+A jogosultság kezelések kliens oldalon is megtörténnek, például nem navigálhatunk olyan helyekre amikhez a bejelentkezésnél kapott tokenünk alapján nincs jogunk, ezeket az angularban már megtalálható guardok és canActivate megoldásokkal valósítottuk meg. Azonban nyílván fontos hogy annak ellenére hogy a frontend védve van ily módon, a backendnek saját magának is ellenőriznie kell hogy a kérés jogos-e. Ezért a lekérdezésekhez mellékeljük a saját tokenünket ami azonosítja a backend számára melyik felhasználó használja épp az alkalmazásukat. Ezeket a frontend minden lekérdezéshez mellékeli egy interceptor osztály segítségével.
 ## Használat:
 Amint kihostoljuk a szervert az "ng serve" utasításával onnantól kezdve a program tetszőleges böngészőből elérhetővé válik a megfelelű elérési út megadásával. (Development enviroment esetén ez a localhost:4200, production esetén a megvásárolt url-ünk lesz a célpont)
 ##Backend és a frontend kapcsolata:
@@ -203,5 +203,5 @@ Mivel a backend és a frontend nem ugyanazon a porton található, így a fronte
 Ahogy azt korábban a CAFF parsernél bőven részleteztük, különböző hibákat tudunk detektálni a caff fájlok parseolása során. Azonban mi a user felé csak azt az információt közöljük, hogy a caff fájlja hibás volt, azt nem közöljük milyen hiba történt. Ezzel az esetleges támadó nem jut extra információhoz, hogy melyik része volt a fájlnak. Azonban kizárást nem alkalmazunk, ha valaki túl sokszor próbálna ilyen fájlokat feltölteni.
 Az adminisztrációs joggal rendelkező felhasználók, képesek a felhasználók caff fájljait tulajdonosi jogtól függetlenül törölni, illetve képesek a felhasználók jogköreit módosítani. Egy felhasználó adminisztrátori és alap jogokkal rendelkezhet.
 ## Tesztelés:
-Mivel a frontend nem tartalmaz üzleti logikát, csak a backend által biztosított API hívások eredményeit jeleníti meg illetve a felhasználó adatait ezeken a hívásokon keresztül átadja a backendnek. Így a tesztelés az megegyezik a backend API hívások tesztelésével amit pedig már tárgyaltunk egy korábbi fejezetben.
+Mivel a frontend nem tartalmaz üzleti logikát, csak a backend által biztosított API hívások eredményeit jeleníti meg, illetve a felhasználó adatait ezeken a hívásokon keresztül átadja a backendnek. Így a tesztelés az megegyezik a backend API hívások tesztelésével amit pedig már tárgyaltunk egy korábbi fejezetben.
 
