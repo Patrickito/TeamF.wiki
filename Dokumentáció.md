@@ -191,6 +191,11 @@ Amennyiben valamilyen törlés történik az alkalmazásban, az Information szin
 
 Debug szintű logba írás akkor történik, ha valamilyen kritikus funkció hívása megörténik, ezzel szintén javítva a hibák kereshetőségét, illetve éles működés esetén a támadások kiinduló pontját könnyebb ezáltal megtalálni.
 
+## Tesztelés
+Az elkészített alkalmazás helyes működése unit tesztekkel van ellenőrzive. A tesztek elsősorban a Service és Controller osztályokat ellenőrzik. A tesztek során a szükséges dependency-k a ```Moq``` library segítségével mockolva vannak, ezért könnyen konfigurálható a működésük. A Service-ek esetén a tesztek kitérnak arra, hogy az egyes műveletek az elvárt módósításokat végezték el az adatbázison, ennek érdekében egy memóriában tárolt adatbázis jön létre a tesztekhez, amelyeken ellenőrizhető a tesztelt programrészek adataállományra gyakorolt hatása.
+
+Azokon a pontokon, ahol a program működése során valamilyen kivétel várható, a tesztek kitérnek ezeknek az eseteknek az ellenőrzésére, ezért egy esetleges hiba folytán nem kerül az alkalmazás inkonzisztens állapotba. A Controller-ek esetén ellenőrizve a visszaadott válaszok státusz kódja is, mivel válasz kezelését kliensoldalon befolyásolhatja ez a tényező
+
 # Frontend
 ## Általános:
 A frontend az Angular webes keretrendszerrel és a bootstrap stílus könyvtárral került megvalósításra. Ez a kódbázis biztosítja a felhasználók hozzáférését a backend által nyújtott szolgáltatásokhoz.
