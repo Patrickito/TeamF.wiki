@@ -194,7 +194,9 @@ Debug szintű logba írás akkor történik, ha valamilyen kritikus funkció hí
 ## Tesztelés
 Az elkészített alkalmazás helyes működése unit tesztekkel van ellenőrzive. A tesztek elsősorban a Service és Controller osztályokat ellenőrzik. A tesztek során a szükséges dependency-k a ```Moq``` library segítségével mockolva vannak, ezért könnyen konfigurálható a működésük. A Service-ek esetén a tesztek kitérnak arra, hogy az egyes műveletek az elvárt módósításokat végezték el az adatbázison, ennek érdekében egy memóriában tárolt adatbázis jön létre a tesztekhez, amelyeken ellenőrizhető a tesztelt programrészek adataállományra gyakorolt hatása.
 
-Azokon a pontokon, ahol a program működése során valamilyen kivétel várható, a tesztek kitérnek ezeknek az eseteknek az ellenőrzésére, ezért egy esetleges hiba folytán nem kerül az alkalmazás inkonzisztens állapotba. A Controller-ek esetén ellenőrizve a visszaadott válaszok státusz kódja is, mivel válasz kezelését kliensoldalon befolyásolhatja ez a tényező
+Azokon a pontokon, ahol a program működése során valamilyen kivétel várható, a tesztek kitérnek ezeknek az eseteknek az ellenőrzésére, ezért egy esetleges hiba folytán nem kerül az alkalmazás inkonzisztens állapotba. A Controller-ek esetén ellenőrizve a visszaadott válaszok státusz kódja is, mivel válasz kezelését kliensoldalon befolyásolhatja ez a tényező.
+
+Az elkészített szoftver helyességéről statikus kódelemzéssel is meggyőződtünk. A fejlesztés során a kódot a SonarLint eszköz elemezte, amelynek feladata  a potenciális hibák kiszűrése a program futtatása nélkül. 
 
 # Frontend
 ## Általános:
